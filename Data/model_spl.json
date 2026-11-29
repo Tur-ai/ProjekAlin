@@ -1,0 +1,218 @@
+{
+  "sumber_data": "data/dataset_terolah.csv",
+  "variabel": [
+    {
+      "nama": "poster",
+      "satuan": "Rp/lembar",
+      "nilai": 38700,
+      "format_rupiah": "Rp38.700"
+    },
+    {
+      "nama": "brosur",
+      "satuan": "Rp/lembar",
+      "nilai": 620,
+      "format_rupiah": "Rp620"
+    },
+    {
+      "nama": "x_banner",
+      "satuan": "Rp/unit",
+      "nilai": 30225,
+      "format_rupiah": "Rp30.225"
+    }
+  ],
+  "komponen_diketahui": {
+    "rincian": {
+      "kartu_nama": {
+        "biaya": 24200,
+        "format_rupiah": "Rp24.200"
+      },
+      "stiker": {
+        "biaya": 61875,
+        "format_rupiah": "Rp61.875"
+      }
+    },
+    "total": 86075,
+    "format_rupiah": "Rp86.075",
+    "harga_paket_tersisa": 378925
+  },
+  "sistem": {
+    "urutan_variabel": [
+      "poster",
+      "brosur",
+      "x_banner"
+    ],
+    "matriks_augmented": [
+      [
+        1,
+        0,
+        0,
+        38700
+      ],
+      [
+        0,
+        500,
+        0,
+        310000
+      ],
+      [
+        1,
+        500,
+        1,
+        378925
+      ]
+    ],
+    "determinan": 500,
+    "solusi_tunggal": true,
+    "langkah_eliminasi_gauss": [
+      {
+        "operasi": "R3 <- R3 - (1) R1",
+        "matriks": [
+          [
+            "1",
+            "0",
+            "0",
+            "38700"
+          ],
+          [
+            "0",
+            "500",
+            "0",
+            "310000"
+          ],
+          [
+            "0",
+            "500",
+            "1",
+            "340225"
+          ]
+        ]
+      },
+      {
+        "operasi": "R3 <- R3 - (1) R2",
+        "matriks": [
+          [
+            "1",
+            "0",
+            "0",
+            "38700"
+          ],
+          [
+            "0",
+            "500",
+            "0",
+            "310000"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "30225"
+          ]
+        ]
+      }
+    ],
+    "verifikasi_ruas_kanan": [
+      38700,
+      310000,
+      378925
+    ]
+  },
+  "pesanan_acuan": {
+    "kuantitas": [
+      1,
+      500,
+      2
+    ],
+    "biaya_model": 409150,
+    "biaya_eceran": 471700,
+    "selisih_model_minus_eceran": -62550,
+    "harga_eceran_unit": 61500
+  },
+  "skenario_kenaikan_paket_persen": 10,
+  "skenario": {
+    "harga_paket_baru": 511500,
+    "matriks_augmented": [
+      [
+        1,
+        0,
+        0,
+        38700
+      ],
+      [
+        0,
+        500,
+        0,
+        310000
+      ],
+      [
+        1,
+        500,
+        1,
+        425425
+      ]
+    ],
+    "determinan": 500,
+    "solusi": [
+      38700,
+      620,
+      76725
+    ],
+    "x_banner_baru": 76725,
+    "biaya_model_pesanan": 502150,
+    "kenaikan_biaya_model": 93000,
+    "selisih_skenario_minus_eceran": 30450,
+    "langkah_eliminasi_gauss": [
+      {
+        "operasi": "R3 <- R3 - (1) R1",
+        "matriks": [
+          [
+            "1",
+            "0",
+            "0",
+            "38700"
+          ],
+          [
+            "0",
+            "500",
+            "0",
+            "310000"
+          ],
+          [
+            "0",
+            "500",
+            "1",
+            "386725"
+          ]
+        ]
+      },
+      {
+        "operasi": "R3 <- R3 - (1) R2",
+        "matriks": [
+          [
+            "1",
+            "0",
+            "0",
+            "38700"
+          ],
+          [
+            "0",
+            "500",
+            "0",
+            "310000"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "76725"
+          ]
+        ]
+      }
+    ]
+  },
+  "catatan": "Nilai X-Banner dalam model adalah sisa harga paket setelah komponen diketahui dikurangkan; bukan harga jual katalog.",
+  "verifikasi_acuan": {
+    "lulus": true,
+    "isu": []
+  }
+}

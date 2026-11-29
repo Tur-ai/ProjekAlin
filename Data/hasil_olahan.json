@@ -1,0 +1,184 @@
+{
+  "sumber": "data/Dataset Tarif Percetakan PrimaGraphia.csv",
+  "jumlah_baris": 9,
+  "jumlah_kolom": 16,
+  "jumlah_paket": 3,
+  "jumlah_kalkulator": 6,
+  "tanggal_akses": [
+    "2026-11-09"
+  ],
+  "validasi": [
+    {
+      "code": "D2",
+      "severity": "high",
+      "pesan": "Kolom poster_lembar proporsional di ketiga paket"
+    },
+    {
+      "code": "D2",
+      "severity": "high",
+      "pesan": "Kolom brosur_lembar proporsional di ketiga paket"
+    },
+    {
+      "code": "D3",
+      "severity": "info",
+      "pesan": "X1 dan X2 konsisten sebagai dua baris linearitas"
+    },
+    {
+      "code": "D4",
+      "severity": "medium",
+      "pesan": "Tidak ada harga acuan untuk doorframe_unit"
+    },
+    {
+      "code": "D4",
+      "severity": "medium",
+      "pesan": "Tidak ada harga acuan untuk roll_up_unit"
+    },
+    {
+      "code": "D5",
+      "severity": "warning",
+      "pesan": "Paket memiliki harga_mulai, bukan harga final"
+    },
+    {
+      "code": "D6",
+      "severity": "info",
+      "pesan": "spesifikasi dibaca dengan parser CSV RFC-style"
+    },
+    {
+      "code": "D7",
+      "severity": "info",
+      "pesan": "Satuan kartu nama adalah kotak; satu kotak = 100 lembar"
+    }
+  ],
+  "tarif_satuan": {
+    "poster": {
+      "nilai": 38700,
+      "format_rupiah": "Rp38.700"
+    },
+    "brosur": {
+      "nilai": 620,
+      "format_rupiah": "Rp620"
+    },
+    "kartu_nama": {
+      "nilai": 24200,
+      "format_rupiah": "Rp24.200"
+    },
+    "stiker": {
+      "nilai": 20625,
+      "format_rupiah": "Rp20.625"
+    },
+    "x_banner": {
+      "nilai": 61500,
+      "format_rupiah": "Rp61.500"
+    }
+  },
+  "model": {
+    "known_cost": 86075,
+    "remaining_package_a": 378925,
+    "matrix_augmented": [
+      [
+        1,
+        0,
+        0,
+        38700
+      ],
+      [
+        0,
+        500,
+        0,
+        310000
+      ],
+      [
+        1,
+        500,
+        1,
+        378925
+      ]
+    ],
+    "determinant": 500,
+    "solution": [
+      38700,
+      620,
+      30225
+    ],
+    "solution_rupiah": [
+      "Rp38.700",
+      "Rp620",
+      "Rp30.225"
+    ],
+    "verification_rhs": [
+      38700,
+      310000,
+      378925
+    ],
+    "elimination_steps": [
+      {
+        "operasi": "R3 <- R3 - (1) R1",
+        "matriks": [
+          [
+            "1",
+            "0",
+            "0",
+            "38700"
+          ],
+          [
+            "0",
+            "500",
+            "0",
+            "310000"
+          ],
+          [
+            "0",
+            "500",
+            "1",
+            "340225"
+          ]
+        ]
+      },
+      {
+        "operasi": "R3 <- R3 - (1) R2",
+        "matriks": [
+          [
+            "1",
+            "0",
+            "0",
+            "38700"
+          ],
+          [
+            "0",
+            "500",
+            "0",
+            "310000"
+          ],
+          [
+            "0",
+            "0",
+            "1",
+            "30225"
+          ]
+        ]
+      }
+    ]
+  },
+  "pesanan_baru": {
+    "kuantitas": [
+      1,
+      500,
+      2
+    ],
+    "model": 409150,
+    "eceran": 471700,
+    "selisih_model_minus_eceran": -62550
+  },
+  "skenario_10_persen": {
+    "paket_a_baru": 511500,
+    "b3_baru": 425425,
+    "solution": [
+      38700,
+      620,
+      76725
+    ],
+    "x3_baru": 76725,
+    "model_baru": 502150,
+    "selisih_model_vs_eceran": 30450
+  }
+}
