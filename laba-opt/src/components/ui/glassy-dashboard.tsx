@@ -33,7 +33,7 @@ import { gsap } from 'gsap';
 import LiquidCursor from '@/components/animations/LiquidCursor';
 import ResultsChart, { type SimulationResult } from '@/components/modules/ResultsChart';
 import SimForm, { type SimParams } from '@/components/modules/SimForm';
-import { InteractivePhotoStack } from '@/components/ui/photo-stack';
+import TailwindImageAccordion from '@/components/ui/tailwind-image-accordion';
 
 gsap.registerPlugin(useGSAP);
 
@@ -434,7 +434,6 @@ export default function GlassyDashboard({
                   </div>
                 )}
               </div>
-              <span className="gd-user-avatar" aria-label="Pengguna workspace">PG</span>
             </div>
           </header>
 
@@ -509,18 +508,9 @@ export default function GlassyDashboard({
                       <h2 id="gd-team-title">Kenali orang-orang di balik PrimaGraphia</h2>
                       <p>Kolaborasi teknologi, pemodelan, dan desain yang menyatukan pengalaman PrimaGraphia.</p>
                     </header>
-                    <InteractivePhotoStack
-                      className="gd-team-photo-stack"
-                      items={creators.map(({ name, photo, imagePosition }) => ({
-                        name,
-                        src: photo,
-                        imagePosition,
-                      }))}
-                      title="Arahkan kursor atau ketuk foto untuk memilih anggota"
-                      onItemActivate={(item) => {
-                        const creator = creators.find((member) => member.name === item.name);
-                        if (creator) setSelectedCreator(creator);
-                      }}
+                    <TailwindImageAccordion
+                      items={creators}
+                      onItemActivate={setSelectedCreator}
                     />
                   </motion.section>
                 </div>

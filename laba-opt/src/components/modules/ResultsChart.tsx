@@ -64,18 +64,26 @@ export default function ResultsChart({ data }: { data: SimulationResult }) {
         <div><strong>Distribusi hasil</strong><span>{data.simulation_count.toLocaleString('id-ID')} iterasi Monte Carlo</span></div>
         <span className="chart-legend"><i />Laba bersih</span>
       </div>
-      <div className="chart-area" role="img" aria-label="Histogram distribusi simulasi laba">
+      <div className="chart-area" role="group" aria-label="Histogram distribusi simulasi laba">
         <div className="chart-guides"><span /><span /><span /></div>
         <div className="histogram">
           {data.profit_distribution.counts.map((count, index) => {
             const height = Math.max((count / maxCount) * 100, 2);
+            const rangeStart = binLabels[index];
+            const rangeEnd = binLabels[index + 1];
             return (
               <div className="histogram-column" key={`${index}-${count}`}>
-                <div
+                <button
+                  type="button"
                   className={`histogram-bar ${index === Math.floor(data.profit_distribution.counts.length * 0.72) ? 'highlight' : ''}`}
                   style={{ height: `${height}%` }}
-                  title={`${count.toLocaleString('id-ID')} iterasi`}
-                />
+                  aria-label={`Laba ${formatCurrency(rangeStart)} hingga ${formatCurrency(rangeEnd)}, ${count.toLocaleString('id-ID')} iterasi`}
+                >
+                  <span className="histogram-tooltip" aria-hidden="true">
+                    <strong>{formatCurrency(rangeStart)} hingga {formatCurrency(rangeEnd)}</strong>
+                    <span>{count.toLocaleString('id-ID')} iterasi</span>
+                  </span>
+                </button>
               </div>
             );
           })}
