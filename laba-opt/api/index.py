@@ -1,8 +1,7 @@
-import os
+﻿import os
 import sys
 from pathlib import Path
 
-# Arahkan cache matplotlib ke /tmp karena filesystem Vercel read-only
 os.environ.setdefault("MPLCONFIGDIR", "/tmp/matplotlib")
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent / "py_backend"
